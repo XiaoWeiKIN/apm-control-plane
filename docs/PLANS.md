@@ -16,6 +16,7 @@ This file is the repository entry point and index for persistent ExecPlans. Each
 | ID | Title | Status | Updated | Path |
 |---|---|---|---|---|
 | EP-001 | Deliver durable OpAMP Control Plane | blocked | 2026-10-19 | [EXECPLAN](exec-plans/active/ep-001_build-control-plane/EXECPLAN.md) |
+| EP-002 | Deliver read-only collection inspection | blocked | 2026-11-30 | [EXECPLAN](exec-plans/active/ep-002_collection-readonly/EXECPLAN.md) |
 <!-- EPCTL:ACTIVE:END -->
 
 ## Completed
