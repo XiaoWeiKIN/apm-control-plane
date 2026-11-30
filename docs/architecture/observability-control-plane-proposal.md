@@ -157,3 +157,47 @@ Org 继续使用现有平台数值 org_id（int64 / BIGINT），不新建组织�
 本文件是供后续正式 Design 使用的待评审输入。仓库要求 RepoFoundryAI v0.15.1 / EngineeringSpecifications v1.9.0。当前编辑环境不能运行 RepoFoundry/designctl/epctl、Spec Router 或 Go 测试，专业 Skill 的 controlled-writing 指南也未能在该环境执行或读取。已读取仓库治理说明与相关锁定规范；未生成正式激活 receipt，未分配 DD/EP ID，未手改生成索引，未声明任何测试通过或决策获批。
 
 合并或实施正式设计前，使用仓库 [工程工作流](../PROJECT_WORKFLOW.md) 激活适用规范、建立正式 Design 和 ExecPlan、运行对应验证及审计，并由有权人员确认必要设计和安全决策。后续正式制品应引用或替代本输入，避免长期维护两份权威设计。
+
+
+## 11. Fleet MVP：首个只读 vmagent 切片
+
+2026-11-30 进一步验证：将第一阶段拆为两个独立切片。B1 使用运维侧预配置的单 Org、单实例连接，完成只读状态探测；B2 在确认真实部署方式后接入 Kubernetes 或其他发现源。B1 不宣称实现自动发现，也不新增写入操作。这样可以先验证状态语义，而不提前决定 K8s/VM 的统一资源框架。
+
+### 11.1 上游证据
+
+用户的 VictoriaMetrics 仓库在 `master@2aecca1163c1c317c76b8733adc1223a558c9252` 的 [vmagent main.go](https://github.com/XiaoWeiKIN/VictoriaMetrics/blob/2aecca1163c1c317c76b8733adc1223a558c9252/app/vmagent/main.go) 中，`/ready` 在 PendingScrapeConfigs 大于零时返回 HTTP 425，否则返回 200 与 OK。该源码说明 readiness 仅代表采集配置初始化，不证明所有 Target UP、Remote Write 正常或数据已经入库。用户实际运行的版本尚未确认。
+
+[目标状态实现](https://github.com/XiaoWeiKIN/VictoriaMetrics/blob/2aecca1163c1c317c76b8733adc1223a558c9252/lib/promscrape/targetstatus.go) 的 WriteAPIV1Targets 返回 status、data.activeTargets 和 data.droppedTargets。官方 [vmagent 文档](https://docs.victoriametrics.com/victoriametrics/vmagent/#monitoring) 同时说明 /metrics、/ready 与 /api/v1/targets 的用途。B1 只使用 /ready，不将 Target 全量拉取混入高频 readiness 探测。
+
+### 11.2 B1 候选实现合同
+
+- 输入：受信运维配置中的 org_id、稳定实例 ID、授权管理地址、超时及凭证引用。HTTP 请求者不能提交任意探测 URL；不从目标响应推导 Org 或实例身份。首期一个配置项必须对应一个实例，不允许用负载均衡地址冒充实例身份。
+- 输出：实例身份、最新 readiness 观测、观测时间与受控 reason code。使用与进程健康、采集质量、写入状态不同的字段。
+- 顺序：验证 Org 与连接权限 → 解析受信连接 → 发起有超时的固定 GET /ready → 根据已确认协议解析响应 → 返回最新观测。前置失败不发起外部请求。禁止自动跟随重定向，不输出上游错误正文或凭证。生产实现需复用 HTTP client、配置 TLS/ACL、限制并发与出站访问；这些约束尚未实现。
+- B1 可以先使用按需查询，不预设后台轮询、缓存表或任务系统。需要最新快照持久化或批量访问时，根据真实调用需求引入。若后续保存历史快照，观测失败不能覆盖最后成功观测的时间与内容，必须同时记录最近探测失败。
+- 现有 /api/v1/agents 与 OpAMP 路径保持不变；新 API 路径和配置结构由正式 Design 定稿，不在此次实验中发布。
+
+| 返回条件 | Readiness | Reason |
+| --- | --- | --- |
+| HTTP 200 且正文符合 OK 契约 | READY | 空 |
+| HTTP 425（该源码版本） | NOT_READY | SCRAPE_INITIALIZING |
+| 请求超时、网络错误 | UNKNOWN | REQUEST_FAILED |
+| HTTP 200 但正文异常/过大 | UNKNOWN | INVALID_RESPONSE |
+| 403、503、302 或其他未确认状态 | UNKNOWN | UNEXPECTED_HTTP_STATUS |
+
+NOT_READY 不等于进程停止；UNKNOWN 不等于 NotReady。HTTP 425 的解释必须与部署版本的实测证据匹配，其他版本语义未核对前不猜测。
+
+### 11.3 独立本地实验及验证边界
+
+本轮在独立临时 Go module 中用标准库 net/http 和 httptest 实验上述状态分类。未接入仓库生产代码；没有调用真实 vmagent、Consul 或其他网络服务。
+
+环境：Go 1.23.2 linux/amd64。实际运行 `GOTOOLCHAIN=local go test -race -v ./...`，测试输出 PASS（该独立 module）；随后单独运行 `GOTOOLCHAIN=local go vet ./...`，退出码 0。验证场景包括正常 200、425、403、503、伪装为 200 的登录页、超大响应、重定向拒绝、连接失败、请求超时、非法 URL。重定向目标在测试中不应收到请求。实验文件 SHA-256：
+- go.mod: a9daa61de4a981f2251e0453cef487420f57a476b89f84e81958754640d9349a
+- probe.go: c58927ae6793750647d545f7e0a4c1f8bffcb67200af125a813a2bc892cf7bd7
+- probe_test.go: 89697f029b86327cd273a078020efc28fa2e72e641fc676a9e9c90378bb03454
+
+这些是独立实验的执行记录，源码由本轮交付附件提供；不是当前仓库 CI、不是仓库 Go 1.25 兼容性验证、不是正式验收证据。实验不包含真实 Org/IAM、持久化、凭证注入或部署发现。B1 集成仍须完成上述合同与真实 vmagent 验证，另测跨 Org 拒绝且零外部请求、Control Plane 停止时采集继续，以及现有 APM 回归。
+
+### 11.4 治理进展
+
+已确认原 RepoFoundryAI 仓库现名为 [RepoHarnessKit](https://github.com/XiaoWeiKIN/RepoHarnessKit)，仍存在锁定 tag v0.15.1；已读取该版本 engineering-design、engineering-execution-plan 的 Skill 及 design controlled-writing 指南。当前本地环境没有 repofoundry，且 GitHub DNS 不通，无法直接安装或克隆仓库；GitHub Connector 仅支持读取与提交等操作，不能执行治理 CLI。仍不手工分配 DD/EP 编号或修改正式审批、生成索引与封存证据。正式 Spec 激活与 Design/ExecPlan 验证仍是生产集成门禁。
