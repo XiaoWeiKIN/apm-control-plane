@@ -1,6 +1,6 @@
-# Engineering workflow: RepoFoundryAI
+# Engineering workflow: RepoHarnessKit
 
-This repository uses [RepoFoundryAI v0.15.1](https://github.com/XiaoWeiKIN/RepoFoundryAI/releases/tag/v0.15.1) as its repository engineering Harness, with [EngineeringSpecifications v1.9.0](https://github.com/XiaoWeiKIN/EngineeringSpecifications/releases/tag/v1.9.0).
+This repository uses [RepoHarnessKit v0.15.5](https://github.com/XiaoWeiKIN/RepoHarnessKit/releases/tag/v0.15.5) as its repository engineering Harness, with [EngineeringSpecifications v1.9.0](https://github.com/XiaoWeiKIN/EngineeringSpecifications/releases/tag/v1.9.0).
 
 ## Authoritative surfaces
 
@@ -8,8 +8,8 @@ This repository uses [RepoFoundryAI v0.15.1](https://github.com/XiaoWeiKIN/RepoF
 | --- | --- | --- |
 | Functional requirements and acceptance | Project-owned requirements + applicable locked Engineering Specifications | `docs/requirements/`, `docs/.engineering/` |
 | Research and unknowns | `engineering-research` | `docs/research/` |
-| Architecture and module documentation | `detailed-design` | `ARCHITECTURE.md` and relevant module documents |
-| Governed architecture design | `engineering-design` | `docs/design-docs/` |
+| Architecture and module documentation | `design-documentation` | `ARCHITECTURE.md` and relevant module documents |
+| Governed architecture design | `governed-design` | `docs/design-docs/` |
 | Decisions, delivery and bugfixes | `engineering-execution-plan` | `docs/adr/`, `docs/exec-plans/`, `docs/bugfixes/` |
 | Reproducible performance evidence | `engineering-benchmark` | `benchmarks/` |
 | Engineering case-study (explicitly requested only) | `engineering-case-study` | `docs/case-studies/` |
@@ -26,10 +26,10 @@ This repository uses [RepoFoundryAI v0.15.1](https://github.com/XiaoWeiKIN/RepoF
 
 ## Installation and portability
 
-Project adapters are committed for Codex, Claude Code, and portable agents. On each developer workstation, install or upgrade the **personal CLI and six professional Skills** using the official versioned installer:
+Project adapters are committed for Codex, Claude Code, and portable agents. On each developer workstation, install or upgrade the **personal CLI and seven professional Skills** using the official versioned installer:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/XiaoWeiKIN/RepoFoundryAI/v0.15.1/install.py | python3 - --version 0.15.1
+curl -fsSL https://raw.githubusercontent.com/XiaoWeiKIN/RepoHarnessKit/v0.15.5/install.py | python3 - --version 0.15.5
 repofoundry --repo . validate
 ```
 
