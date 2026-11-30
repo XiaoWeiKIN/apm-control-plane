@@ -3,45 +3,99 @@
     {
       "enforcement": "native",
       "id": "codex",
-      "version": "2.4.2"
+      "version": "2.4.5"
     },
     {
       "enforcement": "cli",
       "id": "claude",
-      "version": "1.3.1"
+      "version": "1.3.4"
     },
     {
       "enforcement": "cli",
       "id": "portable",
-      "version": "1.3.2"
+      "version": "1.3.4"
     }
   ],
-  "applied_migrations": [],
+  "applied_migrations": [
+    {
+      "applied_by_version": "0.15.5",
+      "from": "1.5.5",
+      "id": "core-1.5.5-to-1.6.3",
+      "kind": "core",
+      "to": "1.6.3"
+    },
+    {
+      "applied_by_version": "0.15.5",
+      "from": "codex@2.4.2",
+      "id": "adapter-codex-2.4.2-to-2.4.5",
+      "kind": "adapter",
+      "to": "codex@2.4.5"
+    },
+    {
+      "applied_by_version": "0.15.5",
+      "from": "claude@1.3.1",
+      "id": "adapter-claude-1.3.1-to-1.3.4",
+      "kind": "adapter",
+      "to": "claude@1.3.4"
+    },
+    {
+      "applied_by_version": "0.15.5",
+      "from": "portable@1.3.2",
+      "id": "adapter-portable-1.3.2-to-1.3.4",
+      "kind": "adapter",
+      "to": "portable@1.3.4"
+    },
+    {
+      "applied_by_version": "0.15.5",
+      "from": "0.15.1",
+      "id": "distribution-0.15.1-to-0.15.5",
+      "kind": "distribution",
+      "to": "0.15.5"
+    }
+  ],
   "components": [
     "engineering-design",
     "engineering-execution-plan"
   ],
   "core": {
-    "version": "1.5.5"
+    "version": "1.6.3"
   },
   "files": [
     {
-      "installed_sha256": "9ad92fb7e4678851ce563336ebf19fdc9eda94033ee1f9c011b9235f495d8706",
+      "installed_sha256": "7012607cdda81172c81270799a78399d891c3a3e284f15f33575b20e5e9beb10",
+      "owner_kind": "core",
+      "ownership": "seeded",
+      "path": ".repo-foundry/engineering-specs/memory_retrieval.py",
+      "template_id": "core/engineering-specs-memory-retrieval",
+      "template_sha256": "7012607cdda81172c81270799a78399d891c3a3e284f15f33575b20e5e9beb10",
+      "template_version": "1.6.3"
+    },
+    {
+      "installed_sha256": "2a8450e7b2042215c060d3fbd3ab1d70fb1651d8afec5ce30a344cdef7e356ff",
+      "owner_kind": "core",
+      "ownership": "seeded",
+      "path": ".repo-foundry/engineering-specs/memory_runtime.py",
+      "template_id": "core/engineering-specs-memory-runtime",
+      "template_sha256": "2a8450e7b2042215c060d3fbd3ab1d70fb1651d8afec5ce30a344cdef7e356ff",
+      "template_version": "1.6.3"
+    },
+    {
+      "installed_sha256": null,
       "owner_kind": "core",
       "ownership": "seeded",
       "path": "ARCHITECTURE.md",
       "template_id": "core/architecture",
-      "template_sha256": "9ad92fb7e4678851ce563336ebf19fdc9eda94033ee1f9c011b9235f495d8706",
-      "template_version": "1.5.5"
+      "template_sha256": null,
+      "template_version": "legacy-unversioned"
     },
     {
-      "installed_sha256": "8eeb6f0ac6677500c20e20ead4ec5c278dca5655101bc6878e3c48b0b95f89a9",
+      "installed_sha256": null,
       "owner_kind": "core",
       "ownership": "seeded",
       "path": "docs/index.md",
       "template_id": "core/docs-index",
-      "template_sha256": "8eeb6f0ac6677500c20e20ead4ec5c278dca5655101bc6878e3c48b0b95f89a9",
-      "template_version": "1.5.5"
+      "template_sha256": null,
+      "template_version": "legacy-unversioned"
     },
     {
       "installed_sha256": "a54b2bd9515712edbbe58696065493ebcfd33db6ff3d138ea08378c6aa95c3e7",
@@ -50,7 +104,7 @@
       "path": "docs/QUALITY_SCORE.md",
       "template_id": "core/quality-score",
       "template_sha256": "a54b2bd9515712edbbe58696065493ebcfd33db6ff3d138ea08378c6aa95c3e7",
-      "template_version": "1.5.5"
+      "template_version": "1.6.3"
     },
     {
       "installed_sha256": "5505cd690ee3e5aea9390a221ec7057f66f67553d819da1225390a15bf4a853d",
@@ -59,7 +113,7 @@
       "path": "docs/RELIABILITY.md",
       "template_id": "core/reliability",
       "template_sha256": "5505cd690ee3e5aea9390a221ec7057f66f67553d819da1225390a15bf4a853d",
-      "template_version": "1.5.5"
+      "template_version": "1.6.3"
     },
     {
       "installed_sha256": "0d292efbeae92df813bda0fe9c1c124885c69077c4cc12af77179c3a33430c38",
@@ -68,7 +122,7 @@
       "path": "docs/SECURITY.md",
       "template_id": "core/security",
       "template_sha256": "0d292efbeae92df813bda0fe9c1c124885c69077c4cc12af77179c3a33430c38",
-      "template_version": "1.5.5"
+      "template_version": "1.6.3"
     },
     {
       "installed_sha256": "3bd79bac639cd9484370c00c406cfcc66559d1909a67260fa34345373b188bb6",
@@ -77,25 +131,25 @@
       "path": "docs/design-docs/index.md",
       "template_id": "core/design-docs-index",
       "template_sha256": "3bd79bac639cd9484370c00c406cfcc66559d1909a67260fa34345373b188bb6",
-      "template_version": "1.5.5"
+      "template_version": "1.6.3"
     },
     {
-      "installed_sha256": "db6d323c945c02fdaaed3fa61b259680cf3d78edf4dce061eca1daf83e0a5b13",
+      "installed_sha256": "5dae7936f1e259565720ea9b9f23bb7d45265c1d9cc07488481ecaecba5fbf1e",
       "owner_kind": "core",
       "ownership": "seeded",
       "path": ".repo-foundry/engineering-specs/spec_router.py",
       "template_id": "core/engineering-specs-activation-engine",
-      "template_sha256": "db6d323c945c02fdaaed3fa61b259680cf3d78edf4dce061eca1daf83e0a5b13",
-      "template_version": "1.5.5"
+      "template_sha256": "5dae7936f1e259565720ea9b9f23bb7d45265c1d9cc07488481ecaecba5fbf1e",
+      "template_version": "1.6.3"
     },
     {
-      "installed_sha256": "2fb52d8cd8c3c0a8783a866f3e4ea87dca39537a932164d50c75a31cfe5194bf",
+      "installed_sha256": "209bb9c90c746587117077a463f868530d7872d0d43c345c92eaba0e72920b12",
       "owner_kind": "core",
       "ownership": "seeded",
       "path": ".repo-foundry/skills/repo-foundry-ai/SKILL.md",
       "template_id": "core/repo-foundry-ai-project-skill",
-      "template_sha256": "2fb52d8cd8c3c0a8783a866f3e4ea87dca39537a932164d50c75a31cfe5194bf",
-      "template_version": "1.5.5"
+      "template_sha256": "209bb9c90c746587117077a463f868530d7872d0d43c345c92eaba0e72920b12",
+      "template_version": "1.6.3"
     },
     {
       "installed_sha256": "769362f1b2c44f3a49b9bb05cd633194b7258be04aed0a7ac1161bdd7c961bf5",
@@ -105,27 +159,27 @@
       "path": "AGENTS.md",
       "template_id": "codex/agents",
       "template_sha256": "769362f1b2c44f3a49b9bb05cd633194b7258be04aed0a7ac1161bdd7c961bf5",
-      "template_version": "2.4.2"
+      "template_version": "2.4.5"
     },
     {
-      "installed_sha256": "276ac0c2afac599469142e10726353d2d3124c0941294d96b41b870bca38c95a",
+      "installed_sha256": "8cdd1c87cdeb50747a72525536a54c0621af17f74d4abfa1f1d96f60647d333d",
       "owner_id": "codex",
       "owner_kind": "adapter",
       "ownership": "seeded",
       "path": ".agents/skills/repo-foundry-ai/SKILL.md",
       "template_id": "codex/repo-foundry-ai-project-skill",
-      "template_sha256": "276ac0c2afac599469142e10726353d2d3124c0941294d96b41b870bca38c95a",
-      "template_version": "2.4.2"
+      "template_sha256": "8cdd1c87cdeb50747a72525536a54c0621af17f74d4abfa1f1d96f60647d333d",
+      "template_version": "2.4.5"
     },
     {
-      "installed_sha256": "4438e64131c012c07c14b7473776194258213ac20dcccb58f888a9333281fd79",
+      "installed_sha256": "59429780464efd7c39c3edbcefff5d63e3cf4fc5a098d50bc1a0aa832bb5ab97",
       "owner_id": "codex",
       "owner_kind": "adapter",
       "ownership": "seeded",
       "path": ".agents/skills/engineering-specs/SKILL.md",
       "template_id": "codex/engineering-specs-skill",
-      "template_sha256": "4438e64131c012c07c14b7473776194258213ac20dcccb58f888a9333281fd79",
-      "template_version": "2.4.2"
+      "template_sha256": "59429780464efd7c39c3edbcefff5d63e3cf4fc5a098d50bc1a0aa832bb5ab97",
+      "template_version": "2.4.5"
     },
     {
       "installed_sha256": "fcf6480b0a06531c8816d24df1b13721547ba965a7444e80beff83d00df189a5",
@@ -135,17 +189,17 @@
       "path": ".agents/skills/engineering-specs/agents/openai.yaml",
       "template_id": "codex/engineering-specs-openai-metadata",
       "template_sha256": "fcf6480b0a06531c8816d24df1b13721547ba965a7444e80beff83d00df189a5",
-      "template_version": "2.4.2"
+      "template_version": "2.4.5"
     },
     {
-      "installed_sha256": "8e9a92e73d917755a2e5968123cda29753a6b128c73ec133fc4a4f8a513ab657",
+      "installed_sha256": "ffa85acde47f8efa4b61b65ecbff760dbb3f70ad5d8efb9a5c7f387b7d9c6766",
       "owner_id": "codex",
       "owner_kind": "adapter",
       "ownership": "seeded",
       "path": ".agents/skills/engineering-specs/scripts/spec_router.py",
       "template_id": "codex/engineering-specs-adapter",
-      "template_sha256": "8e9a92e73d917755a2e5968123cda29753a6b128c73ec133fc4a4f8a513ab657",
-      "template_version": "2.4.2"
+      "template_sha256": "ffa85acde47f8efa4b61b65ecbff760dbb3f70ad5d8efb9a5c7f387b7d9c6766",
+      "template_version": "2.4.5"
     },
     {
       "installed_sha256": "0ec638347f8849879b80e95c8cb985ee73cd9ec1aab82282cf0f1f0cce424e20",
@@ -155,37 +209,37 @@
       "path": ".codex/hooks.json",
       "template_id": "codex/engineering-specs-hooks",
       "template_sha256": "0ec638347f8849879b80e95c8cb985ee73cd9ec1aab82282cf0f1f0cce424e20",
-      "template_version": "2.4.2"
+      "template_version": "2.4.5"
     },
     {
-      "installed_sha256": "c2143104e5e859b7955892c31e3c48293042fb88c541514cf878d26ac07b923b",
+      "installed_sha256": "8ba6104c786b8028b516afaa5598788a77dcf012a667425c1db5aa41589dda10",
       "owner_id": "claude",
       "owner_kind": "adapter",
       "ownership": "seeded",
       "path": ".claude/skills/repo-foundry-ai/SKILL.md",
       "template_id": "claude/repo-foundry-ai-project-skill",
-      "template_sha256": "c2143104e5e859b7955892c31e3c48293042fb88c541514cf878d26ac07b923b",
-      "template_version": "1.3.1"
+      "template_sha256": "8ba6104c786b8028b516afaa5598788a77dcf012a667425c1db5aa41589dda10",
+      "template_version": "1.3.4"
     },
     {
-      "installed_sha256": "9df507bd7f635397a14e453d50ee1e95cde248e746ea3a6b200619f5bf47984b",
+      "installed_sha256": "5a8254f923a07c4c37cb0951293991b31f22e42bd5801968c3a91e0a647b443f",
       "owner_id": "claude",
       "owner_kind": "adapter",
       "ownership": "seeded",
       "path": ".claude/skills/engineering-specs/SKILL.md",
       "template_id": "claude/engineering-specs-skill",
-      "template_sha256": "9df507bd7f635397a14e453d50ee1e95cde248e746ea3a6b200619f5bf47984b",
-      "template_version": "1.3.1"
+      "template_sha256": "5a8254f923a07c4c37cb0951293991b31f22e42bd5801968c3a91e0a647b443f",
+      "template_version": "1.3.4"
     },
     {
-      "installed_sha256": "4ac6c03001853441fb01a3ef16b9fabe6fc04c12e9608a138736be475bff86c0",
+      "installed_sha256": "0320ce5454ce50580d7569ce55f49dac3c21c346f322a3bbe54848c1838dd045",
       "owner_id": "portable",
       "owner_kind": "adapter",
       "ownership": "seeded",
       "path": "docs/agent-guides/README.md",
       "template_id": "portable/agent-guide",
-      "template_sha256": "4ac6c03001853441fb01a3ef16b9fabe6fc04c12e9608a138736be475bff86c0",
-      "template_version": "1.3.2"
+      "template_sha256": "0320ce5454ce50580d7569ce55f49dac3c21c346f322a3bbe54848c1838dd045",
+      "template_version": "1.3.4"
     }
   ],
   "governance": {
@@ -221,7 +275,7 @@
   "owner": "repo-foundry",
   "producer": {
     "name": "repo-foundry",
-    "version": "0.15.1"
+    "version": "0.15.5"
   },
   "schema_version": 3
 }

@@ -137,6 +137,6 @@ The [P1 Database Contracts workflow](.github/workflows/p1-database-contracts.yml
 
 ## Engineering governance
 
-RepoFoundryAI v0.15.1 and EngineeringSpecifications v1.9.0 control project documentation and validation. [DD-001](docs/design-docs/dd-001_opamp-control-plane.md) remains Draft, and [EP-001](docs/exec-plans/active/ep-001_build-control-plane/EXECPLAN.md) retains its security/identity review blockers. Merging a P1.1 implementation does not constitute design approval.
+RepoHarnessKit v0.15.5 and EngineeringSpecifications v1.9.0 control project documentation and validation. [DD-001](docs/design-docs/dd-001_opamp-control-plane.md) remains Draft, and [EP-001](docs/exec-plans/active/ep-001_build-control-plane/EXECPLAN.md) retains its security/identity review blockers. Merging a P1.1 implementation does not constitute design approval.
 
-[RepoFoundryAI](https://github.com/XiaoWeiKIN/RepoFoundryAI) · [OpAMP specification](https://github.com/open-telemetry/opamp-spec) · [opamp-go v0.25.0](https://github.com/open-telemetry/opamp-go/tree/v0.25.0)
+[RepoHarnessKit](https://github.com/XiaoWeiKIN/RepoHarnessKit) · [OpAMP specification](https://github.com/open-telemetry/opamp-spec) · [opamp-go v0.25.0](https://github.com/open-telemetry/opamp-go/tree/v0.25.0)
