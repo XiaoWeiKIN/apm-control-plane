@@ -1,0 +1,61 @@
+name: RepoHarnessKit upgrade preview
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'chore/repoharnesskit-v0.15.5'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preview official pinned migration
+        shell: bash
+        run: |
+          set -euo pipefail
+          RF="$RUNNER_TEMP/repoharnesskit"
+          git init "$RF"
+          git -C "$RF" remote add origin https://github.com/XiaoWeiKIN/RepoHarnessKit.git
+          git -C "$RF" fetch --depth 1 origin 86a3d2343872b8f3cf51026fb0d7c1793897a747
+          git -C "$RF" checkout --detach FETCH_HEAD
+          test "$(git -C "$RF" rev-parse HEAD)" = 86a3d2343872b8f3cf51026fb0d7c1793897a747
+          test "$(cat "$RF/VERSION")" = 0.15.5
+          python3 "$RF/scripts/foundryctl.py" --repo . upgrade --to 0.15.5 | tee "$RUNNER_TEMP/upgrade-preview.json"
+          python3 - "$RUNNER_TEMP/upgrade-preview.json" <<'PY'
+          import json
+          import sys
+          with open(sys.argv[1], encoding="utf-8") as f:
+              plan = json.load(f)
+          conflicts = [a for a in plan["actions"] if a["action"] == "conflict"]
+          if conflicts:
+              raise SystemExit("Migration conflicts: " + json.dumps(conflicts, ensure_ascii=False))
+          PY
+      - name: Validate migration in disposable checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          RF="$RUNNER_TEMP/repoharnesskit"
+          python3 "$RF/scripts/foundryctl.py" --repo . upgrade --to 0.15.5 --apply
+          python3 "$RF/scripts/foundryctl.py" --repo . validate
+          python3 "$RF/scripts/foundryctl.py" --repo . spec validate
+          git add -N .
+          git diff --stat
+          git diff --binary > "$RUNNER_TEMP/upgrade.patch"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: repoharnesskit-upgrade-preview
+          path: |
+            ${{ runner.temp }}/upgrade-preview.json
+            ${{ runner.temp }}/upgrade.patch
