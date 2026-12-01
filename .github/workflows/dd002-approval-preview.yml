@@ -1,0 +1,88 @@
+name: DD-002 revision 1 approval preview
+on:
+  push:
+    branches: [experiment/dd-002-rev1-approval]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 62991777aaa7990ed4e972c6cea67ced9e6a0a8d
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run official approval and validate in isolated checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          RF="$RUNNER_TEMP/rf"
+          git init "$RF"
+          git -C "$RF" remote add origin https://github.com/XiaoWeiKIN/RepoHarnessKit.git
+          git -C "$RF" fetch --depth 1 origin 86a3d2343872b8f3cf51026fb0d7c1793897a747
+          git -C "$RF" checkout --detach FETCH_HEAD
+          test "$(git -C "$RF" rev-parse HEAD)" = 86a3d2343872b8f3cf51026fb0d7c1793897a747
+          DESIGN=docs/design-docs/dd-002_observability-control-plane.md
+          PLAN=docs/exec-plans/active/ep-002_collection-readonly/EXECPLAN.md
+          test "$(git rev-parse HEAD)" = 62991777aaa7990ed4e972c6cea67ced9e6a0a8d
+          test "$(git hash-object "$DESIGN")" = 2073df78bd012ee1487e164e10fc3eadee8b2410
+          D="$RF/governed-design/scripts/designctl.py"
+          E="$RF/engineering-execution-plan/scripts/epctl.py"
+          python3 "$D" --repo . status DD-002 --json
+          PIN="$(python3 "$D" --repo . approve DD-002 --approved-by XiaoWeiKIN --approval-ref 'Explicit user approval in ChatGPT project conversation, 2026-12-01 13:40 Asia/Singapore; reply to request to approve DD-002 Revision 1, PR #27 head 62991777aaa7990ed4e972c6cea67ced9e6a0a8d (design blob 2073df78bd012ee1487e164e10fc3eadee8b2410).')"
+          echo "$PIN"
+          export PIN
+          python3 - "$PLAN" <<'PY'
+          import json, os, pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          s = p.read_text()
+          pin = os.environ["PIN"]
+          assert pin.startswith("DD-002@rev:1@sha256:")
+          def replace(old, new):
+              global s
+              assert s.count(old) == 1, old
+              s = s.replace(old, new, 1)
+          old = '["DD-001@rev:1@sha256:b379e90d2d7c98dc81b5f50e548c8e2c978533539d4dcd04a4e15028deea24b2"]'
+          new = json.dumps([pin, json.loads(old)[0]], ensure_ascii=False)
+          assert s.count(old) == 2
+          s = s.replace(old, new)
+          replace("updated: 2026-11-30", "updated: 2026-12-01")
+          replace("DD-002 工作修订 1 已由 designctl 标记 review_ready，未发布；未开始生产代码。DD-001 rev1 和 EP-001 BLK-002 保持原状。","DD-002 Revision 1 已正式批准并发布，证据 pin 已记录；隔离真实 Consul/vmagent/VM 实验通过，未开始生产代码。DD-001 rev1 和 EP-001 BLK-002 保持原状。")
+          replace("Design Owner 对 DD-002 精确修订明确审批；确认一种 vmagent/Consul 部署、版本、身份映射、可见范围与受信访问路径，再解除本 EP 的 BLK-001/002。隔离环境可以做非生产实验，但不能声称真实部署已验证。","BLK-001 已解除；确认实际 vmagent/Consul 部署、版本、身份映射、可见范围与受信访问路径后才解除 BLK-002。隔离实验通过不代表实际部署已验证。")
+          replace("DD-002 尚未发布，不填其 evidence pin；批准后使用官方工具记录证据并更新计划。","DD-002 Revision 1 已使用官方 designctl 发布；上述 evidence pin 指向不可变批准快照。")
+          replace("- [x] (2026-11-30) 官方 designctl 已登记 DD-002 review_ready；epctl 已分配本计划编号。","- [x] (2026-11-30) 官方 designctl 已登记 DD-002 review_ready；epctl 已分配本计划编号。\n- [x] (2026-12-01) DD-002 Revision 1 获明确批准并发布，记录证据 pin。隔离真实组件接口实验通过：[CI 46552989916](https://github.com/XiaoWeiKIN/apm-control-plane/actions/runs/46552989916)，尚未完成生产连接合同。")
+          replace("| BLK-001 | open | 2026-11-30 | | DD-002 精确修订批准及 evidence pin | 不进入生产实现/验收 | Design Owner 明确批准工作修订 1，官方 CLI 发布、验证并固定证据 |","| BLK-001 | resolved | 2026-11-30 | 2026-12-01 | DD-002 精确修订批准及 evidence pin | 已解除设计审批阻塞 | 用户明确批准工作修订 1，官方 CLI 发布并固定上述证据；BLK-002 独立保留 |")
+          replace("当前仅完成设计与计划登记，未实现或验收只读采集功能。","当前完成设计批准和计划登记、隔离真实组件接口实验，未实现或验收生产只读采集功能。")
+          replace("- 2026-11-30：首个交付限定","- 2026-12-01：用户明确批准 DD-002 Revision 1；保持 EP-001 BLK-002 和本 EP BLK-002，未授权生产写入。\n- 2026-11-30：首个交付限定")
+          replace("## Artifacts and Notes","## Artifacts and Notes\n\n- 隔离实验：Consul 1.20.6、vmagent/VM v1.157.0，[实验提交 b4ff30e](https://github.com/XiaoWeiKIN/apm-control-plane/commit/b4ff30e18624be4cbceb6604cd14e2a5975a7a2e)，[实际执行日志](https://github.com/XiaoWeiKIN/apm-control-plane/actions/runs/46552989916)，[原始观测](https://github.com/XiaoWeiKIN/apm-control-plane/actions/runs/46552989916/artifacts/15441862589)。四个注册 ID：lab-ok UP 并查得数据、lab-fail DOWN、lab-drop dropped、lab-unselected 不在配置发现范围。相同地址端口的不同 ServiceID 可区分；此实验仅证明隔离拓扑的接口语义，未验证实际部署 ACL、共享租户、完整性及权限隔离。")
+          p.write_text(s)
+          PY
+          python3 "$E" --repo . reindex
+          python3 "$D" --repo . validate
+          python3 "$E" --repo . validate
+          python3 "$E" --repo . adr-maintenance --json
+          python3 "$RF/scripts/foundryctl.py" --repo . validate
+          python3 "$RF/scripts/foundryctl.py" --repo . spec validate
+          git add -N docs
+          git diff --name-only
+          git diff --check
+          git diff --binary > "$RUNNER_TEMP/approval.patch"
+          mkdir "$RUNNER_TEMP/approval"
+          git diff --name-only -z | while IFS= read -r -d '' file; do
+            git hash-object "$file" | xargs printf '%s  '
+            printf '%s\n' "$file"
+            mkdir -p "$RUNNER_TEMP/approval/$(dirname "$file")"
+            cp "$file" "$RUNNER_TEMP/approval/$file"
+          done
+          tar -czf "$RUNNER_TEMP/approval.tar.gz" -C "$RUNNER_TEMP/approval" .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dd002-approved-output
+          path: |
+            ${{ runner.temp }}/approval.patch
+            ${{ runner.temp }}/approval.tar.gz
