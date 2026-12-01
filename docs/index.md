@@ -20,7 +20,9 @@ This is the index for the apm-control-plane codebase. Product capability and imp
 
 ## Governed engineering artifacts
 
-- [DD-001 OpAMP Control Plane (draft)](design-docs/dd-001_opamp-control-plane.md) — proposed persistent architecture; not approved.
+- [DD-001 OpAMP Control Plane (current, rev1)](design-docs/dd-001_opamp-control-plane.md) — existing approved Agent design; production security acceptance remains separate.
+- [DD-002 DataFox Observability Control Plane (review_ready)](design-docs/dd-002_observability-control-plane.md) — two domains, three subsystems, module and development contracts; not approved.
+- [EP-002 Deliver read-only collection inspection (blocked)](exec-plans/active/ep-002_collection-readonly/EXECPLAN.md) — first Consul + vmagent read-only slice; pending design approval and deployment contract.
 - [EP-001 Deliver durable Control Plane (blocked)](exec-plans/active/ep-001_build-control-plane/EXECPLAN.md) — P1–P3 milestones, verification, identity decisions and blockers.
 - [Design index](DESIGN-DOCS.md), [architecture decisions](DECISIONS.md), [execution plans](PLANS.md), [Research](RESEARCH.md), [Bugfixes](BUGFIXES.md), and [technical debt](exec-plans/tech-debt-tracker.md).
 

@@ -8,6 +8,8 @@
 
 ## 阅读路径
 
+面向 DataFox 统一可观测控制平面的**新功能设计与开发导航**，请先阅读 [DD-002 开发者架构说明书（review_ready）](../design-docs/dd-002_observability-control-plane.md)，其中定义两个业务领域、三个子系统、模块职责、状态所有权和 Go 工程落点。本文其余内容仍用于现有 APM/OpAMP 领域的历史与实现合同，不代表新架构已经批准或实现。
+
 第一次接触本项目，建议依次阅读「系统概览 → 三条主要流程 → 核心概念 → 模块与契约」。准备开发新功能时，再阅读「并发与一致性 → 安全与故障 → 扩展一个 Agent 类型 → 源码地图」。
 
 核心模块职责、状态归属、Go Package 边界与 P2 开发顺序以 [核心模块与职责边界](modules.md) 为阅读入口；数据库字段、关系与 CAS 约束以 [Org Schema](storage-schema.md) 为准。历史选型与已迁移至 storekit/DataFox Schema 的差异见 [P1–P3 技术选型](technology-selection.md)。这些开发者文档不替代 DD-001 的正式审批。
